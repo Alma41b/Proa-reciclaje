@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoEscuela — Reciclaje y Medio Ambiente</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Nunito+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --verde: #1a7f4b;
+      --verde-claro: #2ca05a;
+      --verde-suave: #e8f5ee;
+      --verde-medio: #c3e8d0;
+      --tierra: #5c3d1e;
+      --tierra-claro: #f5ede3;
+      --amarillo: #f5c518;
+      --azul: #1a6fa8;
+      --azul-claro: #e3f0fa;
+      --rojo-rec: #d44000;
+      --rojo-claro: #fdeee6;
+      --fondo: #f7faf8;
+      --texto: #1a2e1e;
+      --texto-medio: #3d5a45;
+      --texto-suave: #6b8a73;
+      --blanco: #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Nunito Sans', sans-serif;
+      background: var(--fondo);
+      color: var(--texto);
+      line-height: 1.6;
+    }
+
+    /* NAV */
+    nav {
+      background: var(--verde);
+      padding: 0 2rem;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: 22px;
+      color: #fff;
+      letter-spacing: -0.3px;
+    }
+
+    .logo span { color: var(--amarillo); }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: rgba(255,255,255,0.85);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--amarillo); }
+
+    .nav-badge {
+      background: var(--amarillo);
+      color: var(--tierra);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 100px;
+      font-family: 'Nunito', sans-serif;
+    }
+
+    /* HERO */
+    .hero {
+      background: var(--verde);
+      padding: 4rem 2rem 5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      right: 0;
+      height: 60px;
+      background: var(--fondo);
+      clip-path: ellipse(55% 100% at 50% 100%);
+    }
+
+    .hero-emoji {
+      font-size: 72px;
+      display: block;
+      margin-bottom: 1rem;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .hero h1 {
+      font-family: 'Nunito', sans-serif;
+      font-size: 42px;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--amarillo);
+    }
+
+    .hero p {
+      color: rgba(255,255,255,0.85);
+      font-size: 17px;
+      max-width: 560px;
+      margin: 0 auto 2rem;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--amarillo);
+      color: var(--tierra);
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 15px;
+      padding: 12px 28px;
+      border-radius: 100px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .btn-primary:hover { transform: translateY(-2px); opacity: 0.9; }
+
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 12px 28px;
+      border-radius: 100px;
+      border: 2px solid rgba(255,255,255,0.5);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: border-color 0.2s;
+    }
+
+    .btn-outline:hover { border-color: #fff; }
+
+    /* STATS */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      padding: 2.5rem 2rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .stat-card {
+      background: var(--blanco);
+      border-radius: 16px;
+      padding: 1.5rem 1rem;
+      text-align: center;
+      border: 1.5px solid var(--verde-medio);
+    }
+
+    .stat-num {
+      font-family: 'Nunito', sans-serif;
+      font-size: 36px;
+      font-weight: 900;
+      color: var(--verde);
+      display: block;
+    }
+
+    .stat-lbl {
+      font-size: 13px;
+      color: var(--texto-suave);
+      margin-top: 4px;
+      line-height: 1.3;
+    }
+
+    /* SECCIONES */
+    .seccion {
+      padding: 3rem 2rem;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .seccion-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .tag-seccion {
+      display: inline-block;
+      background: var(--verde-suave);
+      color: var(--verde);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 14px;
+      border-radius: 100px;
+      margin-bottom: 10px;
+    }
+
+    .seccion-header h2 {
+      font-family: 'Nunito', sans-serif;
+      font-size: 30px;
+      font-weight: 900;
+      color: var(--texto);
+      margin-bottom: 8px;
+    }
+
+    .seccion-header p {
+      color: var(--texto-suave);
+      font-size: 15px;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    /* POR QUÉ RECICLAR */
+    .problemas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .problema-card {
+      background: var(--blanco);
+      border-radius: 16px;
+      padding: 1.5rem;
+      border: 1.5px solid #e5ede8;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .problema-card:hover { border-color: var(--verde); transform: translateY(-3px); }
+
+    .problema-ico { font-size: 36px; margin-bottom: 0.75rem; display: block; }
+
+    .problema-card h3 {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 16px;
+      margin-bottom: 6px;
+      color: var(--texto);
+    }
+
+    .problema-card p { font-size: 13px; color: var(--texto-suave); line-height: 1.5; }
+
+    /* CÓMO RECICLAR */
+    .colores-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1rem;
+    }
+
+    .color-card {
+      border-radius: 16px;
+      padding: 1.5rem 1rem;
+      text-align: center;
+    }
+
+    .color-card.azul-c { background: var(--azul-claro); border: 2px solid #90bfe8; }
+    .color-card.verde-c { background: var(--verde-suave); border: 2px solid var(--verde-medio); }
+    .color-card.amarillo-c { background: #fffae0; border: 2px solid #f5e07a; }
+    .color-card.rojo-c { background: var(--rojo-claro); border: 2px solid #f5b89a; }
+    .color-card.marron-c { background: var(--tierra-claro); border: 2px solid #d4b99a; }
+
+    .color-circulo {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      margin: 0 auto 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+    }
+
+    .azul-c .color-circulo { background: var(--azul); }
+    .verde-c .color-circulo { background: var(--verde); }
+    .amarillo-c .color-circulo { background: var(--amarillo); }
+    .rojo-c .color-circulo { background: var(--rojo-rec); }
+    .marron-c .color-circulo { background: #8B5E3C; }
+
+    .color-card h3 {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+
+    .azul-c h3 { color: var(--azul); }
+    .verde-c h3 { color: var(--verde); }
+    .amarillo-c h3 { color: #b8900a; }
+    .rojo-c h3 { color: var(--rojo-rec); }
+    .marron-c h3 { color: var(--tierra); }
+
+    .color-card p { font-size: 12px; color: var(--texto-suave); line-height: 1.4; }
+
+    .color-items {
+      list-style: none;
+      margin-top: 8px;
+      text-align: left;
+    }
+
+    .color-items li {
+      font-size: 12px;
+      color: var(--texto-medio);
+      padding: 2px 0;
+    }
+
+    .color-items li::before { content: "✓ "; font-weight: 700; }
+
+    /* TIPS INTERACTIVOS */
+    .tips-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .tips-lista { display: flex; flex-direction: column; gap: 0.75rem; }
+
+    .tip-btn {
+      background: var(--blanco);
+      border: 2px solid #e5ede8;
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.2s;
+      width: 100%;
+    }
+
+    .tip-btn:hover { border-color: var(--verde-claro); }
+    .tip-btn.activo { border-color: var(--verde); background: var(--verde-suave); }
+
+    .tip-btn-ico { font-size: 26px; flex-shrink: 0; }
+
+    .tip-btn-texto h4 {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--texto);
+    }
+
+    .tip-btn-texto p { font-size: 12px; color: var(--texto-suave); }
+
+    .tip-detalle {
+      background: var(--blanco);
+      border-radius: 16px;
+      padding: 2rem;
+      border: 2px solid var(--verde-medio);
+      min-height: 280px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .tip-detalle-ico { font-size: 52px; margin-bottom: 1rem; display: block; }
+
+    .tip-detalle h3 {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: 22px;
+      color: var(--verde);
+      margin-bottom: 0.75rem;
+    }
+
+    .tip-detalle p { font-size: 14px; color: var(--texto-medio); line-height: 1.6; }
+
+    .tip-detalle ul {
+      margin-top: 0.75rem;
+      padding-left: 1.2rem;
+    }
+
+    .tip-detalle ul li {
+      font-size: 14px;
+      color: var(--texto-medio);
+      margin-bottom: 4px;
+    }
+
+    /* QUIZ */
+    .quiz-wrap {
+      background: var(--blanco);
+      border-radius: 20px;
+      padding: 2rem;
+      border: 2px solid var(--verde-medio);
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .quiz-progreso {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 1.5rem;
+    }
+
+    .quiz-prog-step {
+      height: 6px;
+      flex: 1;
+      background: var(--verde-medio);
+      border-radius: 3px;
+      transition: background 0.3s;
+    }
+
+    .quiz-prog-step.hecho { background: var(--verde); }
+
+    .quiz-pregunta {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--texto);
+      margin-bottom: 1.25rem;
+      min-height: 48px;
+    }
+
+    .quiz-opciones {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .quiz-opt {
+      background: var(--fondo);
+      border: 2px solid #dde8e0;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      color: var(--texto);
+      transition: all 0.15s;
+      text-align: left;
+    }
+
+    .quiz-opt:hover:not(:disabled) { border-color: var(--verde-claro); background: var(--verde-suave); }
+    .quiz-opt.correcta { background: var(--verde-suave); border-color: var(--verde); color: var(--verde); }
+    .quiz-opt.incorrecta { background: var(--rojo-claro); border-color: var(--rojo-rec); color: var(--rojo-rec); }
+
+    .quiz-feedback {
+      font-size: 14px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      display: none;
+      font-weight: 600;
+    }
+
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.ok { background: var(--verde-suave); color: var(--verde); }
+    .quiz-feedback.mal { background: var(--rojo-claro); color: var(--rojo-rec); }
+
+    .quiz-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .quiz-score { font-size: 13px; color: var(--texto-suave); font-weight: 600; }
+
+    .btn-quiz {
+      background: var(--verde);
+      color: #fff;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 10px 24px;
+      border-radius: 100px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-quiz:hover { background: var(--verde-claro); }
+
+    .quiz-resultado {
+      text-align: center;
+      padding: 1rem 0;
+    }
+
+    .quiz-resultado .big-ico { font-size: 64px; display: block; margin-bottom: 1rem; }
+
+    .quiz-resultado h3 {
+      font-family: 'Nunito', sans-serif;
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--verde);
+      margin-bottom: 0.5rem;
+    }
+
+    .quiz-resultado p { font-size: 15px; color: var(--texto-suave); margin-bottom: 1.5rem; }
+
+    /* ACCIONES */
+    .acciones-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .accion-card {
+      background: var(--blanco);
+      border-radius: 16px;
+      padding: 1.5rem;
+      border: 2px solid #e5ede8;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .accion-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+      background: var(--verde);
+    }
+
+    .accion-card.naranja::before { background: #f08030; }
+    .accion-card.azul-a::before { background: var(--azul); }
+    .accion-card.amarillo-a::before { background: var(--amarillo); }
+
+    .accion-num {
+      font-family: 'Nunito', sans-serif;
+      font-size: 36px;
+      font-weight: 900;
+      color: var(--verde-medio);
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .accion-card.naranja .accion-num { color: #f5d0b0; }
+    .accion-card.azul-a .accion-num { color: #b0d0f0; }
+    .accion-card.amarillo-a .accion-num { color: #f5e8a0; }
+
+    .accion-card h3 {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 16px;
+      margin-bottom: 6px;
+      color: var(--texto);
+    }
+
+    .accion-card p { font-size: 13px; color: var(--texto-suave); line-height: 1.5; }
+
+    /* DIVISOR */
+    .divisor {
+      border: none;
+      border-top: 2px dashed var(--verde-medio);
+      margin: 0 2rem;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--verde);
+      color: rgba(255,255,255,0.85);
+      text-align: center;
+      padding: 2rem;
+      margin-top: 3rem;
+    }
+
+    footer .logo { color: #fff; font-size: 18px; margin-bottom: 0.5rem; display: block; }
+    footer p { font-size: 13px; opacity: 0.75; }
+
+    @media (max-width: 600px) {
+      .tips-wrap { grid-template-columns: 1fr; }
+      .quiz-opciones { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 28px; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Eco<span>Escuela</span> 🌿</div>
+  <ul class="nav-links">
+    <li><a href="#por-que">¿Por qué?</a></li>
+    <li><a href="#como">¿Cómo reciclar?</a></li>
+    <li><a href="#tips">Tips</a></li>
+    <li><a href="#quiz">Quiz</a></li>
+    <li><a href="#acciones">Acciones</a></li>
+  </ul>
+  <span class="nav-badge">Club de Ciencias</span>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <span class="hero-emoji">🌍</span>
+  <h1>El planeta nos <em>necesita.</em><br>¡Empezá hoy!</h1>
+  <p>Una guía interactiva para estudiantes de secundaria sobre reciclaje, residuos y cómo podemos cuidar el medio ambiente desde nuestra escuela.</p>
+  <div class="hero-btns">
+    <a href="#como" class="btn-primary">Aprender a reciclar</a>
+    <a href="#quiz" class="btn-outline">Hacé el quiz</a>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat-card">
+    <span class="stat-num">2.1B</span>
+    <span class="stat-lbl">toneladas de basura genera el mundo por año</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-num">450</span>
+    <span class="stat-lbl">años tarda en degradarse una botella de plástico</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-num">9%</span>
+    <span class="stat-lbl">del plástico generado alguna vez fue reciclado</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-num">1 kg</span>
+    <span class="stat-lbl">de papel reciclado salva 17 litros de agua</span>
+  </div>
+</div>
+
+<hr class="divisor">
+
+<!-- POR QUÉ RECICLAR -->
+<div id="por-que"></div>
+<section class="seccion">
+  <div class="seccion-header">
+    <span class="tag-seccion">El problema</span>
+    <h2>¿Por qué es urgente actuar?</h2>
+    <p>La basura que generamos tiene un impacto enorme en el planeta. Conocé los principales problemas.</p>
+  </div>
+  <div class="problemas-grid">
+    <div class="problema-card">
+      <span class="problema-ico">🏭</span>
+      <h3>Contaminación del aire</h3>
+      <p>Quemar residuos libera gases tóxicos que afectan nuestra salud y contribuyen al calentamiento global.</p>
+    </div>
+    <div class="problema-card">
+      <span class="problema-ico">🌊</span>
+      <h3>Océanos contaminados</h3>
+      <p>Más de 8 millones de toneladas de plástico llegan a los mares cada año, afectando la vida marina.</p>
+    </div>
+    <div class="problema-card">
+      <span class="problema-ico">🌳</span>
+      <h3>Deforestación</h3>
+      <p>No reciclar papel significa más tala de árboles. Cada tonelada de papel reciclado salva 17 árboles.</p>
+    </div>
+    <div class="problema-card">
+      <span class="problema-ico">🌡️</span>
+      <h3>Calentamiento global</h3>
+      <p>Los residuos en vertederos producen metano, un gas 25 veces más potente que el CO₂.</p>
+    </div>
+    <div class="problema-card">
+      <span class="problema-ico">💧</span>
+      <h3>Agua contaminada</h3>
+      <p>Los líquidos de los basurales se filtran en napas freáticas y ríos, contaminando el agua potable.</p>
+    </div>
+    <div class="problema-card">
+      <span class="problema-ico">🐾</span>
+      <h3>Pérdida de biodiversidad</h3>
+      <p>Los animales confunden basura con comida. Miles de especies mueren por ingerir plásticos.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divisor">
+
+<!-- CÓMO RECICLAR -->
+<div id="como"></div>
+<section class="seccion">
+  <div class="seccion-header">
+    <span class="tag-seccion">Guía práctica</span>
+    <h2>¿En qué tacho va cada cosa?</h2>
+    <p>Separar correctamente los residuos es el primer gran paso. Cada color tiene su función.</p>
+  </div>
+  <div class="colores-grid">
+    <div class="color-card azul-c">
+      <div class="color-circulo">📄</div>
+      <h3>Azul</h3>
+      <p>Papel y cartón</p>
+      <ul class="color-items">
+        <li>Diarios, revistas</li>
+        <li>Cajas de cartón</li>
+        <li>Papel de cuaderno</li>
+        <li>Bolsas de papel</li>
+      </ul>
+    </div>
+    <div class="color-card amarillo-c">
+      <div class="color-circulo">🧴</div>
+      <h3>Amarillo</h3>
+      <p>Plásticos y metales</p>
+      <ul class="color-items">
+        <li>Botellas PET</li>
+        <li>Latas de aluminio</li>
+        <li>Envases plásticos</li>
+        <li>Tapitas</li>
+      </ul>
+    </div>
+    <div class="color-card verde-c">
+      <div class="color-circulo">🍾</div>
+      <h3>Verde</h3>
+      <p>Vidrio</p>
+      <ul class="color-items">
+        <li>Botellas de vidrio</li>
+        <li>Frascos de conserva</li>
+        <li>Tarros de vidrio</li>
+      </ul>
+    </div>
+    <div class="color-card rojo-c">
+      <div class="color-circulo">⚠️</div>
+      <h3>Rojo</h3>
+      <p>Residuos peligrosos</p>
+      <ul class="color-items">
+        <li>Pilas y baterías</li>
+        <li>Medicamentos</li>
+        <li>Pintura</li>
+        <li>Aerosoles</li>
+      </ul>
+    </div>
+    <div class="color-card marron-c">
+      <div class="color-circulo">🍃</div>
+      <h3>Marrón</h3>
+      <p>Orgánico / compost</p>
+      <ul class="color-items">
+        <li>Restos de comida</li>
+        <li>Hojas y ramas</li>
+        <li>Cáscaras</li>
+        <li>Posos de café</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<hr class="divisor">
+
+<!-- TIPS INTERACTIVOS -->
+<div id="tips"></div>
+<section class="seccion">
+  <div class="seccion-header">
+    <span class="tag-seccion">Tips y hábitos</span>
+    <h2>Pequeñas acciones, gran impacto</h2>
+    <p>Hacé clic en cada tema para ver información detallada.</p>
+  </div>
+  <div class="tips-wrap">
+    <div class="tips-lista">
+      <button class="tip-btn activo" onclick="mostrarTip(0, this)">
+        <span class="tip-btn-ico">🧹</span>
+        <div class="tip-btn-texto">
+          <h4>Limpieza antes de reciclar</h4>
+          <p>¿Tenés que lavar los envases?</p>
+        </div>
+      </button>
+      <button class="tip-btn" onclick="mostrarTip(1, this)">
+        <span class="tip-btn-ico">🛍️</span>
+        <div class="tip-btn-texto">
+          <h4>Bolsa reutilizable</h4>
+          <p>El gran cambio que podés hacer hoy</p>
+        </div>
+      </button>
+      <button class="tip-btn" onclick="mostrarTip(2, this)">
+        <span class="tip-btn-ico">💧</span>
+        <div class="tip-btn-texto">
+          <h4>Consumo de agua</h4>
+          <p>Cómo reducirlo en casa y la escuela</p>
+        </div>
+      </button>
+      <button class="tip-btn" onclick="mostrarTip(3, this)">
+        <span class="tip-btn-ico">🔋</span>
+        <div class="tip-btn-texto">
+          <h4>Pilas y electrónicos</h4>
+          <p>¿Dónde desecharlos correctamente?</p>
+        </div>
+      </button>
+      <button class="tip-btn" onclick="mostrarTip(4, this)">
+        <span class="tip-btn-ico">🌱</span>
+        <div class="tip-btn-texto">
+          <h4>Compostaje casero</h4>
+          <p>Convertí tus restos en abono natural</p>
+        </div>
+      </button>
+    </div>
+    <div class="tip-detalle" id="tip-detalle">
+      <span class="tip-detalle-ico">🧹</span>
+      <h3>Limpieza antes de reciclar</h3>
+      <p>¡Sí! Enjuagá los envases antes de tirarlos al tacho de reciclaje. Los residuos con comida o líquido contaminan todo el lote y el material termina en el basural común.</p>
+      <ul>
+        <li>Enjuagá latas y botellas con agua</li>
+        <li>Quitá las tapas de los frascos</li>
+        <li>Aplastá las botellas para ocupar menos espacio</li>
+        <li>Sacá las etiquetas de papel del vidrio</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<hr class="divisor">
+
+<!-- QUIZ -->
+<div id="quiz"></div>
+<section class="seccion">
+  <div class="seccion-header">
+    <span class="tag-seccion">¡A poner a prueba lo aprendido!</span>
+    <h2>Quiz de reciclaje</h2>
+    <p>5 preguntas para ver cuánto sabés sobre el cuidado del medio ambiente.</p>
+  </div>
+  <div class="quiz-wrap">
+    <div id="quiz-contenido">
+      <div class="quiz-progreso" id="quiz-progreso"></div>
+      <p class="quiz-pregunta" id="quiz-pregunta"></p>
+      <div class="quiz-opciones" id="quiz-opciones"></div>
+      <div class="quiz-feedback" id="quiz-feedback"></div>
+      <div class="quiz-nav">
+        <span class="quiz-score" id="quiz-score">Pregunta 1 de 5</span>
+        <button class="btn-quiz" id="btn-siguiente" onclick="siguientePregunta()" style="display:none">Siguiente →</button>
+      </div>
+    </div>
+    <div id="quiz-fin" style="display:none" class="quiz-resultado">
+      <span class="big-ico" id="fin-ico"></span>
+      <h3 id="fin-titulo"></h3>
+      <p id="fin-texto"></p>
+      <button class="btn-quiz" onclick="reiniciarQuiz()">Intentar de nuevo 🔄</button>
+    </div>
+  </div>
+</section>
+
+<hr class="divisor">
+
+<!-- ACCIONES -->
+<div id="acciones"></div>
+<section class="seccion">
+  <div class="seccion-header">
+    <span class="tag-seccion">¿Qué podés hacer vos?</span>
+    <h2>Acciones concretas en tu escuela</h2>
+    <p>Ideas reales para aplicar en tu colegio y en tu casa, empezando desde hoy.</p>
+  </div>
+  <div class="acciones-grid">
+    <div class="accion-card">
+      <span class="accion-num">01</span>
+      <h3>Armá puntos de reciclaje</h3>
+      <p>Proponé colocar tachos de colores en el aula, el pasillo y el patio. Con carteles explicativos para que todos sepan qué va en cada uno.</p>
+    </div>
+    <div class="accion-card naranja">
+      <span class="accion-num">02</span>
+      <h3>Campaña de pilas usadas</h3>
+      <p>Juntá pilas gastadas de toda la escuela y llevalas a un punto de recolección municipal. Una pila contamina 3.000 litros de agua.</p>
+    </div>
+    <div class="accion-card azul-a">
+      <span class="accion-num">03</span>
+      <h3>Usá el frente y el dorso</h3>
+      <p>Imprimí y escribí en las dos caras del papel. En una escuela promedio se puede reducir el consumo de papel a la mitad con este simple hábito.</p>
+    </div>
+    <div class="accion-card amarillo-a">
+      <span class="accion-num">04</span>
+      <h3>Compostaje escolar</h3>
+      <p>Proponé un compostero en el patio para los restos del kiosco. El abono resultante puede usarse en un huerto escolar.</p>
+    </div>
+    <div class="accion-card">
+      <span class="accion-num">05</span>
+      <h3>Día sin plástico</h3>
+      <p>Organizá un día a la semana donde nadie use plástico de un solo uso: botella de vidrio o reutilizable, vianda en tupper, sin sorbetes.</p>
+    </div>
+    <div class="accion-card naranja">
+      <span class="accion-num">06</span>
+      <h3>Informá a tus compañeros</h3>
+      <p>Compartí esta página, hacé un afiche, una presentación o un video. La información es la herramienta más poderosa para el cambio.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="logo">Eco<span style="color:var(--amarillo)">Escuela</span> 🌿</span>
+  <p>Proyecto Club de Ciencias — Reciclaje y Medio Ambiente · 2025</p>
+  <p style="margin-top:4px">📍 Villa Carlos Paz, Córdoba · Alumnos de Secundaria</p>
+</footer>
+
+<script>
+  const tips = [
+    {
+      ico: '🧹',
+      titulo: 'Limpieza antes de reciclar',
+      texto: '¡Sí! Enjuagá los envases antes de tirarlos al tacho de reciclaje. Los residuos con comida o líquido contaminan todo el lote y el material termina en el basural común.',
+      items: ['Enjuagá latas y botellas con agua', 'Quitá las tapas de los frascos', 'Aplastá las botellas para ocupar menos espacio', 'Sacá las etiquetas de papel del vidrio']
+    },
+    {
+      ico: '🛍️',
+      titulo: 'Bolsa reutilizable',
+      texto: 'Una bolsa de tela reemplaza hasta 700 bolsas de plástico a lo largo de su vida útil. En Argentina se usan más de 4.000 millones de bolsas plásticas por año.',
+      items: ['Llevar siempre una bolsa en la mochila', 'Usarla en el kiosco y en el super', 'Preferir mochilas y mochilas de tela', 'Reutilizar bolsas de papel cuando sea posible']
+    },
+    {
+      ico: '💧',
+      titulo: 'Consumo de agua',
+      texto: 'El agua es un recurso finito. Pequeños cambios de hábito pueden ahorrar cientos de litros por semana.',
+      items: ['Cerrar la canilla mientras te cepillás', 'Ducha corta en vez de bañera', 'Reportar pérdidas en la escuela', 'Reutilizar agua de enjuague para regar plantas']
+    },
+    {
+      ico: '🔋',
+      titulo: 'Pilas y electrónicos',
+      texto: 'Las pilas y los equipos electrónicos contienen metales pesados muy tóxicos. Nunca deben ir al tacho común.',
+      items: ['Llevarlas a un punto de recolección municipal', 'Pedirle a la escuela que tenga un recipiente para pilas', 'Preferir pilas recargables', 'Los celulares viejos también se pueden entregar en tiendas']
+    },
+    {
+      ico: '🌱',
+      titulo: 'Compostaje casero',
+      texto: 'El compost transforma restos orgánicos en abono natural. Es fácil, no huele mal si se hace bien y genera tierra fértil para plantas.',
+      items: ['Empezá con una cajita o balde con tapa', 'Agregá capas de húmedo (fruta) y seco (hojas)', 'Revolvé cada 2-3 días', 'En 3 meses tenés abono listo para usar']
+    }
+  ];
+
+  function mostrarTip(idx, btn) {
+    document.querySelectorAll('.tip-btn').forEach(b => b.classList.remove('activo'));
+    btn.classList.add('activo');
+    const t = tips[idx];
+    document.getElementById('tip-detalle').innerHTML = `
+      <span class="tip-detalle-ico">${t.ico}</span>
+      <h3>${t.titulo}</h3>
+      <p>${t.texto}</p>
+      <ul>${t.items.map(i => `<li>${i}</li>`).join('')}</ul>
+    `;
+  }
+
+  const preguntas = [
+    {
+      q: '¿En qué tacho van las botellas de plástico?',
+      opts: ['Tacho verde', 'Tacho amarillo', 'Tacho marrón', 'Tacho rojo'],
+      c: 1,
+      exp: '¡Correcto! El amarillo es para plásticos y metales como botellas PET y latas.'
+    },
+    {
+      q: '¿Cuántos años tarda en degradarse una bolsa de plástico?',
+      opts: ['10 años', '50 años', '200 años', '400 años'],
+      c: 3,
+      exp: '¡Así es! Una bolsa de plástico puede tardar hasta 400 años en degradarse.'
+    },
+    {
+      q: '¿Dónde deben descartarse las pilas usadas?',
+      opts: ['En el tacho de basura común', 'En el tacho de reciclaje amarillo', 'En un punto de recolección especial', 'En el tacho marrón'],
+      c: 2,
+      exp: 'Las pilas son residuos peligrosos y deben ir a puntos de recolección específicos.'
+    },
+    {
+      q: '¿Qué porcentaje del plástico generado fue reciclado alguna vez?',
+      opts: ['9%', '25%', '50%', '70%'],
+      c: 0,
+      exp: 'Tristemente solo el 9% del plástico generado en la historia fue reciclado.'
+    },
+    {
+      q: '¿Cuántos litros de agua contamina una sola pila?',
+      opts: ['100 litros', '500 litros', '1.000 litros', '3.000 litros'],
+      c: 3,
+      exp: '¡Una sola pila puede contaminar hasta 3.000 litros de agua subterránea!'
+    }
+  ];
+
+  let qActual = 0;
+  let puntaje = 0;
+  let respondida = false;
+
+  function iniciarQuiz() {
+    qActual = 0;
+    puntaje = 0;
+    respondida = false;
+    document.getElementById('quiz-contenido').style.display = 'block';
+    document.getElementById('quiz-fin').style.display = 'none';
+    renderPregunta();
+  }
+
+  function renderPregunta() {
+    respondida = false;
+    const p = preguntas[qActual];
+    const prog = document.getElementById('quiz-progreso');
+    prog.innerHTML = preguntas.map((_, i) => `<div class="quiz-prog-step ${i < qActual ? 'hecho' : ''}"></div>`).join('');
+    document.getElementById('quiz-pregunta').textContent = p.q;
+    document.getElementById('quiz-score').textContent = `Pregunta ${qActual + 1} de ${preguntas.length}`;
+    document.getElementById('btn-siguiente').style.display = 'none';
+    document.getElementById('quiz-feedback').className = 'quiz-feedback';
+    document.getElementById('quiz-feedback').textContent = '';
+    const optsEl = document.getElementById('quiz-opciones');
+    optsEl.innerHTML = p.opts.map((o, i) => `<button class="quiz-opt" onclick="responder(${i})">${o}</button>`).join('');
+  }
+
+  function responder(idx) {
+    if (respondida) return;
+    respondida = true;
+    const p = preguntas[qActual];
+    const opts = document.querySelectorAll('.quiz-opt');
+    opts.forEach(b => b.disabled = true);
+    opts[p.c].classList.add('correcta');
+    const fb = document.getElementById('quiz-feedback');
+    if (idx === p.c) {
+      puntaje++;
+      opts[idx].classList.add('correcta');
+      fb.textContent = '✅ ' + p.exp;
+      fb.className = 'quiz-feedback show ok';
+    } else {
+      opts[idx].classList.add('incorrecta');
+      fb.textContent = '❌ ' + p.exp;
+      fb.className = 'quiz-feedback show mal';
+    }
+    document.getElementById('btn-siguiente').style.display = 'inline-block';
+    document.getElementById('btn-siguiente').textContent = qActual < preguntas.length - 1 ? 'Siguiente →' : 'Ver resultado';
+  }
+
+  function siguientePregunta() {
+    qActual++;
+    if (qActual < preguntas.length) {
+      renderPregunta();
+    } else {
+      mostrarResultado();
+    }
+  }
+
+  function mostrarResultado() {
+    document.getElementById('quiz-contenido').style.display = 'none';
+    document.getElementById('quiz-fin').style.display = 'block';
+    const pct = puntaje / preguntas.length;
+    let ico, titulo, texto;
+    if (pct === 1) {
+      ico = '🏆'; titulo = '¡Perfecto! Sos un experto ambiental'; texto = `Obtuviste ${puntaje} de ${preguntas.length} puntos. ¡Excelente! Ya sabés todo lo que hay que saber para ayudar a cuidar el planeta.`;
+    } else if (pct >= 0.6) {
+      ico = '🌿'; titulo = '¡Muy bien! Seguí aprendiendo'; texto = `Obtuviste ${puntaje} de ${preguntas.length} puntos. Tenés buenas bases, repasá los temas donde fallaste y volvé a intentarlo.`;
+    } else {
+      ico = '📚'; titulo = 'Seguí estudiando, ¡podés mejorar!'; texto = `Obtuviste ${puntaje} de ${preguntas.length} puntos. Leé bien las secciones de arriba y volvé a hacer el quiz. ¡Vas a mejorar!`;
+    }
+    document.getElementById('fin-ico').textContent = ico;
+    document.getElementById('fin-titulo').textContent = titulo;
+    document.getElementById('fin-texto').textContent = texto;
+  }
+
+  function reiniciarQuiz() { iniciarQuiz(); }
+
+  iniciarQuiz();
+</script>
+</body>
+</html>
